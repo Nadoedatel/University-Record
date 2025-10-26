@@ -5,6 +5,7 @@ import (
 	"backend/internal/repository"
 	"context"
 	"errors"
+	"fmt"
 )
 
 type StudentService struct {
@@ -60,4 +61,21 @@ func (s *StudentService) CreateStudent(ctx context.Context, req *models.Student)
 // Получить всех студентов
 func (s *StudentService) GetAllStudents(ctx context.Context) ([]models.Student, error) {
 	return s.repo.GetAllStudents(ctx)
+}
+
+func (s *StudentService) GetStudentByFIO(ctx context.Context, name string, lastName string, middleName string) ([]models.Student, error) {
+	students, err := s.repo.GetStudentsByFIO(ctx, name, lastName, middleName)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(students) == 0 {
+		return nil, fmt.Errorf("student not found: %s %s %s", lastName, name, middleName)
+	}
+
+	if len(students) > 1 {
+		return nil, fmt.Errorf("multiple students found for: %s %s %s", lastName, name, middleName)
+	}
+
+	return students, nil
 }

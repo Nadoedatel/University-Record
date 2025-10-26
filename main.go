@@ -6,7 +6,9 @@ import (
 	"backend/internal/repository"
 	"backend/internal/service"
 	"log"
+	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -36,7 +38,16 @@ func main() {
 	// Роутинг
 	router := gin.Default()
 
+	router.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "Accept"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: true,
+		MaxAge:           12 * time.Hour,
+	}))
 	// Student routes
+	router.GET("/api/students/search", studentHandler.GetStudentByFIO)
 	router.GET("/api/students/:id", studentHandler.GetStudent)
 	router.GET("/api/students", studentHandler.GetAllStudents)
 	router.POST("/api/students", studentHandler.CreateStudent)

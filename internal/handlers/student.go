@@ -5,6 +5,7 @@ import (
 	"backend/internal/service"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -66,4 +67,30 @@ func (h *StudentHandler) GetAllStudents(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, students)
+}
+
+// GET /api/students/search - получить студента по ФИО
+func (h *StudentHandler) GetStudentByFIO(c *gin.Context) {
+	name := c.Query("name")
+	lastName := c.Query("last_name")
+	middleName := c.Query("middle_name")
+
+	if name == "" || lastName == "" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Name and last name are required",
+		})
+		return
+	}
+
+	student, err := h.service.GetStudentByFIO(c.Request.Context(), name, lastName, middleName)
+	if err != nil {
+		if strings.Contains(err.Error(), "not found") {
+			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, student)
 }

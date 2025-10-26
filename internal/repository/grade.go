@@ -4,6 +4,7 @@ import (
 	"backend/internal/models"
 	"context"
 	"database/sql"
+	"fmt"
 )
 
 type GradeRepo struct {
@@ -43,11 +44,17 @@ func (r *GradeRepo) AddGrade(ctx context.Context, grade *models.Grade) error {
 func (r *GradeRepo) getSubjectIDByName(ctx context.Context, name string) (int, error) {
 	var id int
 	err := r.db.QueryRowContext(ctx, "SELECT id FROM subjects WHERE name = $1", name).Scan(&id)
+	if err == sql.ErrNoRows {
+		return 0, fmt.Errorf("subject '%s' not found", name)
+	}
 	return id, err
 }
 
 func (r *GradeRepo) getTeacherIDByName(ctx context.Context, lastName string) (int, error) {
 	var id int
 	err := r.db.QueryRowContext(ctx, "SELECT id FROM teachers WHERE last_name = $1", lastName).Scan(&id)
+	if err == sql.ErrNoRows {
+		return 0, fmt.Errorf("teacher with last name '%s' not found", lastName)
+	}
 	return id, err
 }
