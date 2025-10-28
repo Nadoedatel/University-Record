@@ -61,6 +61,7 @@ func main() {
 
 	// Teacher routes
 	router.GET("/api/teachers", teacherHandler.GetAllTeachers)
+	router.GET("/api/teachers/:id", teacherHandler.GetTeacherByID)
 	router.POST("/api/teachers", teacherHandler.CreateTeacher)
 
 	router.Run(":8080")
