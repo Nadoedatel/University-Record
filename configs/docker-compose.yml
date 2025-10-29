@@ -16,7 +16,7 @@ services:
 
   migrate:
     image: migrate/migrate
-    command: [ "-path=/migrations", "-database", "postgres://postgres:postgres@db:5432/university-db?sslmode=disable", "up" ]
+    command: [ "-path=/migrations", "-database", "postgres://postgres:postgres@db:5432/university?sslmode=disable", "up" ]
     volumes:
       - ../migrations:/migrations:ro
     depends_on:

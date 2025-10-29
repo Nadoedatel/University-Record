@@ -46,12 +46,15 @@ func main() {
 		AllowCredentials: true,
 		MaxAge:           12 * time.Hour,
 	}))
+
 	// Student routes
-	router.GET("/api/students/search", studentHandler.GetStudentByFIO)
+	//router.GET("/api/students/search", studentHandler.GetStudentByFIO)
 	router.GET("/api/students/:id", studentHandler.GetStudent)
 	router.GET("/api/students", studentHandler.GetAllStudents)
 	router.POST("/api/students", studentHandler.CreateStudent)
-
+	router.GET("/api/groups", studentHandler.GetAllGroups)
+	router.GET("/api/groups/:group/students", studentHandler.GetStudentsByGroup)
+	
 	// Grade routes
 	router.POST("/api/grades", gradeHandler.AddGrade)
 

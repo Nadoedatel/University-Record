@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS students (
     faculty VARCHAR(200),
     speciality VARCHAR(200),
     enrollment_date DATE,
+    group_name VARCHAR(200),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT now()
     );

@@ -10,7 +10,7 @@ import (
 )
 
 func ConnectDB() (*sql.DB, error) {
-	connStr := "postgres://postgres:postgres@localhost:5432/university-db?sslmode=disable"
+	connStr := "postgres://postgres:postgres@localhost:5432/university?sslmode=disable"
 
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {

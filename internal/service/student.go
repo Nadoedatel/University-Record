@@ -5,7 +5,6 @@ import (
 	"backend/internal/repository"
 	"context"
 	"errors"
-	"fmt"
 )
 
 type StudentService struct {
@@ -53,6 +52,7 @@ func (s *StudentService) CreateStudent(ctx context.Context, req *models.Student)
 		Faculty:        req.Faculty,
 		Speciality:     req.Speciality,
 		EnrollmentDate: req.EnrollmentDate,
+		GroupName:      req.GroupName,
 	}
 
 	return s.repo.CreateStudent(ctx, student)
@@ -63,6 +63,20 @@ func (s *StudentService) GetAllStudents(ctx context.Context) ([]models.Student, 
 	return s.repo.GetAllStudents(ctx)
 }
 
+// GetAllGroups - получить все группы
+func (s *StudentService) GetAllGroups(ctx context.Context) ([]string, error) {
+	return s.repo.GetAllGroups(ctx)
+}
+
+// GetStudentsByGroup - получить студентов по группе
+func (s *StudentService) GetStudentsByGroup(ctx context.Context, group string) ([]models.Student, error) {
+	if group == "" {
+		return nil, errors.New("group is required")
+	}
+	return s.repo.GetStudentsByGroup(ctx, group)
+}
+
+/*
 func (s *StudentService) GetStudentByFIO(ctx context.Context, name string, lastName string, middleName string) ([]models.Student, error) {
 	students, err := s.repo.GetStudentsByFIO(ctx, name, lastName, middleName)
 	if err != nil {
@@ -79,3 +93,4 @@ func (s *StudentService) GetStudentByFIO(ctx context.Context, name string, lastN
 
 	return students, nil
 }
+*/
