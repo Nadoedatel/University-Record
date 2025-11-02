@@ -6,3 +6,4 @@ CREATE TABLE IF NOT EXISTS teachers (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT now()
     );
+ALTER SEQUENCE students_id_seq RESTART WITH 100100;
